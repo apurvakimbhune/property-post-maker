@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,9 +132,15 @@
                         <h2>Your property creative</h2>
                     </div>
 
-                    <button id="downloadBtn" class="download-btn" disabled>
-                        ↓ Download PNG
-                    </button>
+                    <div class="preview-actions">
+                        <button id="copyBtn" class="download-btn" disabled>
+                            📋 Copy Post
+                        </button>
+
+                        <button id="downloadBtn" class="download-btn" disabled>
+                            ↓ Download PNG
+                        </button>
+                    </div>
                 </div>
 
 
@@ -205,7 +212,7 @@
 
                 </div>
 
-                <p class="preview-note">
+                <p id="copyMessage" class="preview-note">
                     Your download will be generated as a high-quality PNG image.
                 </p>
 
@@ -228,5 +235,56 @@
 
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
+<script>
+    // Innovation: Copy generated property post
+    const copyBtn = document.getElementById("copyBtn");
+    const copyMessage = document.getElementById("copyMessage");
+
+    if (copyBtn) {
+        copyBtn.addEventListener("click", async function () {
+
+            const property = document.getElementById("previewProperty").innerText;
+            const location = document.getElementById("previewLocation").innerText;
+            const price = document.getElementById("previewPrice").innerText;
+            const highlights = document.getElementById("previewHighlights").innerText;
+
+            const postText =
+`🏠 PROPERTY FOR SALE
+
+${property}
+
+📍 ${location}
+
+💰 ${price}
+
+✨ Highlights:
+${highlights}
+
+📞 Enquire Now: +91 98765 43210
+
+Created by Apurva Kimbhune
+PROPERTY PRO`;
+
+            try {
+                await navigator.clipboard.writeText(postText);
+
+                copyMessage.textContent = "✓ Property post copied successfully!";
+                copyBtn.textContent = "✓ Copied!";
+
+                setTimeout(() => {
+                    copyBtn.textContent = "📋 Copy Post";
+                    copyMessage.textContent =
+                        "Your download will be generated as a high-quality PNG image.";
+                }, 2000);
+
+            } catch (error) {
+                copyMessage.textContent =
+                    "Unable to copy. Please copy the post manually.";
+            }
+        });
+    }
+</script>
+
 </body>
 </html>
+

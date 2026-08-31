@@ -1,7 +1,10 @@
+
 const form = document.getElementById("propertyForm");
 const resetBtn = document.getElementById("resetBtn");
 const downloadBtn = document.getElementById("downloadBtn");
+const copyBtn = document.getElementById("copyBtn");
 const message = document.getElementById("message");
+const copyMessage = document.getElementById("copyMessage");
 
 const previewProperty = document.getElementById("previewProperty");
 const previewLocation = document.getElementById("previewLocation");
@@ -59,7 +62,9 @@ form.addEventListener("submit", async function (event) {
         previewPrice.textContent = data.price;
         previewHighlights.textContent = data.highlights;
 
+        // Enable both actions after successful generation
         downloadBtn.disabled = false;
+        copyBtn.disabled = false;
 
         message.textContent = "Property post generated successfully.";
         message.className = "message success";
@@ -97,6 +102,58 @@ resetBtn.addEventListener("click", function () {
     message.className = "message";
 
     downloadBtn.disabled = true;
+    copyBtn.disabled = true;
+
+    copyMessage.textContent =
+        "Your download will be generated as a high-quality PNG image.";
+});
+
+
+copyBtn.addEventListener("click", async function () {
+
+    if (copyBtn.disabled) {
+        return;
+    }
+
+    const postText =
+`🏠 PROPERTY FOR SALE
+
+${previewProperty.textContent}
+
+📍 ${previewLocation.textContent}
+
+💰 ${previewPrice.textContent}
+
+✨ Highlights:
+${previewHighlights.textContent}
+
+📞 Enquire Now: +91 98765 43210
+
+Created by Apurva Kimbhune
+PROPERTY PRO`;
+
+    try {
+
+        await navigator.clipboard.writeText(postText);
+
+        copyBtn.textContent = "✓ Copied!";
+        copyMessage.textContent =
+            "✓ Property post copied successfully!";
+
+        setTimeout(() => {
+            copyBtn.textContent = "📋 Copy Post";
+            copyMessage.textContent =
+                "Your download will be generated as a high-quality PNG image.";
+        }, 2000);
+
+    } catch (error) {
+
+        console.error(error);
+
+        copyMessage.textContent =
+            "Unable to copy. Please copy the post manually.";
+
+    }
 });
 
 
