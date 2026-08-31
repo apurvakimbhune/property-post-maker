@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Post Maker | Property Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand-small">
+            <div class="logo-mini">PP</div>
+            <div>
+                <strong>PROPERTY PRO</strong>
+                <span>PREMIUM REAL ESTATE</span>
+            </div>
+        </div>
+
+        <div class="creator-top">
+            Created by <strong>Apurva Kimbhune</strong>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">REAL ESTATE CREATIVE STUDIO</p>
+            <h1>Create a property post<br><span>that gets noticed.</span></h1>
+            <p class="hero-text">
+                Enter your property details and instantly generate a
+                professional, ready-to-share property creative.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="form-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">PROPERTY DETAILS</p>
+                        <h2>Build your post</h2>
+                    </div>
+                    <div class="step-badge">01 / 01</div>
+                </div>
+
+                <form id="propertyForm">
+
+                    <div class="field">
+                        <label for="property_name">Property & Type</label>
+                        <input
+                            type="text"
+                            id="property_name"
+                            name="property_name"
+                            placeholder="e.g. 4 BHK Luxury Villa, Ansal Golf City"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="location">Location</label>
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="e.g. Sushant Golf City, Lucknow"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="price">Price</label>
+                        <input
+                            type="text"
+                            id="price"
+                            name="price"
+                            placeholder="e.g. ₹2.5 Cr onwards"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="highlights">Highlights</label>
+                        <textarea
+                            id="highlights"
+                            name="highlights"
+                            rows="3"
+                            placeholder="e.g. 3000 sq.ft · Corner plot · Ready to move"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div id="message" class="message"></div>
+
+                    <button type="submit" class="generate-btn">
+                        <span>Generate Property Post</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <button type="button" id="resetBtn" class="reset-btn">
+                        Reset
+                    </button>
+
+                </form>
+
+                <div class="auto-info">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Branding added automatically</strong>
+                        <p>Logo, brand, contact & creator name are included.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="preview-panel">
+
+                <div class="preview-header">
+                    <div>
+                        <p class="section-label">LIVE PREVIEW</p>
+                        <h2>Your property creative</h2>
+                    </div>
+
+                    <button id="downloadBtn" class="download-btn" disabled>
+                        ↓ Download PNG
+                    </button>
+                </div>
+
+
+                <div class="canvas-wrapper">
+
+                    <div id="propertyCard" class="property-card">
+
+                        <div class="card-glow"></div>
+
+                        <div class="card-top">
+                            <div class="card-brand">
+                                <div class="logo-box">PP</div>
+
+                                <div>
+                                    <div class="brand-name">PROPERTY PRO</div>
+                                    <div class="brand-subtitle">PREMIUM REAL ESTATE</div>
+                                </div>
+                            </div>
+
+                            <div class="for-sale">FOR SALE</div>
+                        </div>
+
+
+                        <div class="card-main">
+
+                            <div class="property-type">FEATURED PROPERTY</div>
+
+                            <h3 id="previewProperty">
+                                Your property title
+                            </h3>
+
+                            <div class="location-row">
+                                <span class="pin">●</span>
+                                <span id="previewLocation">
+                                    Your property location
+                                </span>
+                            </div>
+
+                            <div class="price-box">
+                                <span class="price-label">STARTING FROM</span>
+                                <strong id="previewPrice">₹ —</strong>
+                            </div>
+
+                            <div class="highlights-box">
+                                <span class="highlight-label">PROPERTY HIGHLIGHTS</span>
+                                <p id="previewHighlights">
+                                    Your property highlights will appear here.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-footer">
+
+                            <div>
+                                <span class="contact-label">ENQUIRE NOW</span>
+                                <strong>+91 98765 43210</strong>
+                            </div>
+
+                            <div class="creator">
+                                <span>CREATED BY</span>
+                                <strong>Apurva Kimbhune</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="preview-note">
+                    Your download will be generated as a high-quality PNG image.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <span>PROPERTY PRO</span>
+        <span>Professional property marketing made simple.</span>
+    </footer>
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
